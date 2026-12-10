@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: stock_data
+    description: Silver stock-price dataset registered in the AWS Glue Data Catalog.
+    database: awsdatacatalog
+    schema: stock_data
+    tables:
+      - name: stock_prices_silver
+        description: Cleaned stock quote records stored as Parquet in Amazon S3.
+        columns:
+          - name: symbol
+            tests: [not_null]
+          - name: price
+            tests: [not_null]

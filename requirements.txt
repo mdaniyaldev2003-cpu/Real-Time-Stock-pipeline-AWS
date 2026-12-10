@@ -1,0 +1,4 @@
+# Dependencies for running the Finnhub Kafka producer on Windows.
+requests>=2.32,<3
+python-dotenv>=1.0,<2
+kafka-python>=2.0.2,<3

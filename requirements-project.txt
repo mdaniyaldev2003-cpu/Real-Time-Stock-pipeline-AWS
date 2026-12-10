@@ -1,0 +1,12 @@
+# Installed into an isolated venv inside the Airflow image.
+# Spark 3.5.5 is paired with the Spark 3.5.5 / Scala 2.12 Kafka connector
+# and Hadoop 3.3.4 S3A libraries configured in the Spark scripts.
+pyspark==3.5.5
+boto3>=1.35,<2
+python-dotenv>=1.0,<2
+requests>=2.32,<3
+
+# dbt Core v1 + dbt-athena adapter v1. The Athena adapter is documented
+# for dbt v1; avoid dbt v2 for this project until the adapter supports it.
+dbt-core>=1.11,<1.12
+dbt-athena>=1.11,<1.12

@@ -1,0 +1,39 @@
+# Secrets
+.env
+*.pem
+.aws/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Spark jars and Ivy cache (jar is ~270 MB, see README)
+spark_jobs/jars/
+ivy_cache/
+
+# Airflow (keep the .gitkeep so the folder exists after cloning)
+airflow/logs/*
+!airflow/logs/.gitkeep
+
+# dbt
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local dbt credentials and profiles
+dbt_project/profiles/profiles.yml
+dbt_project/profiles/.user.yml
+
+# AWS and local secrets
+.aws/
+
+# Local testing and account-specific policy
+s3-test.txt
+glue-policy.json

@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: fct_daily_stock_metrics
+    description: Daily per-symbol stock quote metrics built from the Silver data lake layer, grouped by the real quote date (fetched_at).
+    columns:
+      - name: quote_date
+        tests: [not_null]
+      - name: symbol
+        tests: [not_null]
+      - name: quote_count
+        tests: [not_null]
+      - name: average_price
+        tests: [not_null]

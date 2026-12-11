@@ -134,9 +134,24 @@ docker compose up -d --build
 docker compose ps
 ```
 
+## One-click start (Windows)
+
+After setup steps 1 and 2 (AWS profile and `.env`), double-click `start.bat`. It starts Docker Desktop if needed,
+downloads the AWS SDK jar on the first run, starts the containers, launches the Finnhub producer in its own window,
+triggers the `stock_pipeline_aws` DAG and opens Airflow at http://localhost:8090. Double-click `stop.bat` to stop the
+producer and the containers (data in S3 is kept).
+
 ## Run the pipeline
 
-1. Start the Finnhub producer on the host (it publishes to `localhost:9094`):
+1. Start the Finnhub producer on the host (it publishes to `localhost:9094`). Install its dependencies once:
+
+   ```bash
+   python -m venv .venv
+   # Windows: .venv\Scripts\activate    Linux/macOS: source .venv/bin/activate
+   pip install kafka-python requests python-dotenv
+   ```
+
+   Then run it:
 
    ```bash
    python producers/kafka_producer_finnhub.py

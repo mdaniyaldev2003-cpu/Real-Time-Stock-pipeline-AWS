@@ -37,3 +37,4 @@ dbt_project/profiles/.user.yml
 # Local testing and account-specific policy
 s3-test.txt
 glue-policy.json
+api key and aws credentials.txt
